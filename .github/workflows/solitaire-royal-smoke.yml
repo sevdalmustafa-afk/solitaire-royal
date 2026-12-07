@@ -15,3 +15,5 @@ jobs:
       - run: node tests/solitaire-royal-0.99.98-layout-tests.js
       - run: node tests/solitaire-royal-0.99.99-engine-invariants.js
       - run: node tests/solitaire-royal-1.0.0-tip-search.js
+      - run: node --check tests/solitaire-royal-1.0.1-klondike-10k.js
+      - run: node tests/solitaire-royal-1.0.1-klondike-10k.js
