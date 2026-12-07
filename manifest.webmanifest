@@ -1,0 +1,10 @@
+{
+  "name": "Solitaire Royal Ultimate Edition",
+  "short_name": "Solitaire Royal",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#081c16",
+  "theme_color": "#081c16",
+  "lang": "de",
+  "icons": []
+}
