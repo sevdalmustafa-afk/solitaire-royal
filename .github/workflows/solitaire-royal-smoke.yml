@@ -25,3 +25,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.6-release-surface.js
       - run: node --check tests/solitaire-royal-1.0.7-installability.js
       - run: node tests/solitaire-royal-1.0.7-installability.js
+      - run: node --check tests/solitaire-royal-1.0.8-release-consistency.js
+      - run: node tests/solitaire-royal-1.0.8-release-consistency.js
