@@ -29,3 +29,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.8-release-consistency.js
       - run: node --check tests/solitaire-royal-1.0.9-freecell-certificates.js
       - run: node tests/solitaire-royal-1.0.9-freecell-certificates.js
+      - run: node --check tests/solitaire-royal-1.0.10-version-contract.js
+      - run: node tests/solitaire-royal-1.0.10-version-contract.js
