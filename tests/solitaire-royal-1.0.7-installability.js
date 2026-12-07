@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');
+const index=fs.readFileSync('index.html','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const must=(c,m)=>{if(!c)throw new Error(m)};
+must(index.includes('application-version" content="1.0.7"'),'index version missing');
+must(index.includes('rel="manifest" href="./manifest.webmanifest"'),'manifest link missing');
+must(sw.includes("solitaire-royal-v3"),'cache version missing');
+must(sw.includes("'./manifest.webmanifest'"),'manifest not precached');
+must(manifest.display==='standalone','manifest must be standalone');
+must(manifest.start_url==='./','manifest start_url must be relative');
+console.log('1.0.7 installability audit passed');
