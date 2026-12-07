@@ -12,3 +12,4 @@ jobs:
           node-version: 20
       - run: node tests/solitaire-royal-0.99.97-tests.js
       - run: node tests/solitaire-royal-0.99.98-layout-tests.js
+      - run: node tests/solitaire-royal-0.99.99-engine-invariants.js
