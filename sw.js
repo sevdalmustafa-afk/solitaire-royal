@@ -1,5 +1,5 @@
-const CACHE='solitaire-royal-v2';
-const CORE=['./','./index.html','./sw.js'];
+const CACHE='solitaire-royal-v3';
+const CORE=['./','./index.html','./sw.js','./manifest.webmanifest'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
