@@ -1,0 +1,20 @@
+name: solitaire-royal-ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check tests/solitaire-royal-1.0.13-klondike-engine.js
+      - run: node --check tests/solitaire-royal-1.0.14-freecell-certificates.js
+      - run: node --check tests/solitaire-royal-1.0.15-contract.js
+      - run: node tests/solitaire-royal-1.0.13-klondike-engine.js
+      - run: node tests/solitaire-royal-1.0.14-freecell-certificates.js
+      - run: node tests/solitaire-royal-1.0.15-contract.js
