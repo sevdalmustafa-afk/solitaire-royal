@@ -33,3 +33,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.10-version-contract.js
       - run: node --check tests/solitaire-royal-1.0.11-touch-offline-contract.js
       - run: node tests/solitaire-royal-1.0.11-touch-offline-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.12-pwa-assets.js
+      - run: node tests/solitaire-royal-1.0.12-pwa-assets.js
