@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+assert(html.includes('application-version" content="1.0.18"'));
+assert(html.includes('Solitaire Royal Ultimate 1.0.18'));
+assert(html.includes('Ultimate Edition · 1.0.18'));
+assert(html.includes('button:focus-visible'));
+assert(manifest.includes('"version": "1.0.18"'));
+assert(sw.includes("solitaire-royal-v12"));
+assert(sw.includes("'./index.html'") && sw.includes("'./manifest.webmanifest'"));
+assert(!/ads?|advert|purchase|payment|in-app|Echtgeld/i.test(html));
+console.log('1.0.18 release/accessibility/offline contract passed');
