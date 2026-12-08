@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+assert(html.includes('application-version" content="1.0.26"'));
+assert(html.includes('Solitaire Royal 1.0.26'));
+assert(html.includes('solitaire-royal-v20')===false,'cache literal belongs to sw.js');
+assert(html.includes('-webkit-tap-highlight-color:transparent'));
+assert(html.includes('canvas'));
+assert(html.includes('aria-live'));
+assert(!/adsense|doubleclick|paypal|stripe|buy now|purchase/i.test(html));
+console.log('1.0.26 surface/layout contract passed');
