@@ -12,9 +12,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check tests/solitaire-royal-1.0.25-contract.js
-      - run: node --check tests/solitaire-royal-1.0.25-layout-touch.js
-      - run: node tests/solitaire-royal-1.0.25-contract.js
-      - run: node tests/solitaire-royal-1.0.25-layout-touch.js
-      - run: node --check tests/solitaire-royal-1.0.25-hint-path.js
-      - run: node tests/solitaire-royal-1.0.25-hint-path.js
+      - run: node --check tests/solitaire-royal-1.0.26-contract.js
+      - run: node --check tests/solitaire-royal-1.0.26-layout-touch.js
+      - run: node tests/solitaire-royal-1.0.26-contract.js
+      - run: node tests/solitaire-royal-1.0.26-layout-touch.js
+      - run: node --check tests/solitaire-royal-1.0.26-hint-path.js
+      - run: node tests/solitaire-royal-1.0.26-hint-path.js
+
+      - run: node --check tests/solitaire-royal-1.0.26-surface.js
+      - run: node tests/solitaire-royal-1.0.26-surface.js
