@@ -1,0 +1,16 @@
+'use strict';
+const fs = require('fs');
+const assert = require('assert');
+const index = fs.readFileSync('index.html','utf8');
+const manifest = fs.readFileSync('manifest.webmanifest','utf8');
+const sw = fs.readFileSync('sw.js','utf8');
+const ci = fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert.match(index, /application-version" content="1\.0\.30/);
+assert.match(index, /Solitaire Royal Ultimate 1\.0\.30/);
+assert.match(manifest, /"version":\s*"1\.0\.30"/);
+assert.match(sw, /solitaire-royal-v24/);
+const refs = [...ci.matchAll(/node (?:--check )?([^\s]+)/g)].map(m=>m[1]).filter(p=>p.startsWith('tests/'));
+for (const path of refs) assert.ok(fs.existsSync(path), 'CI references missing test: '+path);
+assert.ok(refs.includes('tests/solitaire-royal-1.0.29-10k.js'));
+assert.ok(refs.includes('tests/solitaire-royal-1.0.30-integrity.js'));
+console.log(JSON.stringify({version:'1.0.30', cache:'v24', ciTestReferences:refs.length}));
