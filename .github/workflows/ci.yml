@@ -20,3 +20,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.32-draw3.js
       - run: node --check tests/solitaire-royal-1.0.33-reproducibility.js
       - run: node tests/solitaire-royal-1.0.33-reproducibility.js
+      - run: node --check tests/solitaire-royal-1.0.34-verified-surface.js
+      - run: node tests/solitaire-royal-1.0.34-verified-surface.js
