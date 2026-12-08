@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+assert(html.includes('application-version" content="1.0.17"'));
+assert(html.includes('touch-action:none'));
+assert(html.includes('container-type:inline-size'));
+assert(html.includes('aspect-ratio:420/530'));
+assert(html.includes('overscroll-behavior:none'));
+assert(html.includes('iframe') && html.includes('overscroll-behavior:contain'));
+assert(html.includes('role="status"'));
+assert(html.includes('aria-live="polite"'));
+assert(!/ads?|advert|purchase|payment|in-app| Echtgeld/i.test(html));
+console.log('1.0.17 layout/touch contract passed');
