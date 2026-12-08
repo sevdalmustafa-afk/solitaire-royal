@@ -16,3 +16,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.31-10k-regression.js
       - run: node --check tests/solitaire-royal-1.0.30-integrity.js
       - run: node tests/solitaire-royal-1.0.30-integrity.js
+      - run: node --check tests/solitaire-royal-1.0.32-draw3.js
+      - run: node tests/solitaire-royal-1.0.32-draw3.js
