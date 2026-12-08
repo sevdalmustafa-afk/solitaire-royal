@@ -27,3 +27,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.28-integrity.js
       - run: node tests/solitaire-royal-1.0.28-integrity.js
+
+      - run: node --check tests/solitaire-royal-1.0.29-10k.js
+      - run: node tests/solitaire-royal-1.0.29-10k.js
