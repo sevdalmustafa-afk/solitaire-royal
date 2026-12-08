@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('sw.js','utf8');
+assert(html.includes('application-version\" content=\"1.0.16\"'));
+assert(html.includes('Solitaire Royal Ultimate 1.0.16'));
+assert(html.includes('Ultimate Edition · 1.0.16'));
+assert.strictEqual(manifest.version,'1.0.16');
+assert(sw.includes("const CACHE='solitaire-royal-v10'"));
+assert(sw.includes("'./index.html'"));
+assert(sw.includes("'./manifest.webmanifest'"));
+assert(sw.includes("'./icon.svg'"));
+assert(!/ad[sS]ense|stripe|paypal|in[- ]app purchase|\bads?\b/i.test(html));
+console.log('1.0.16 release surface passed');
