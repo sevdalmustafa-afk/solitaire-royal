@@ -1,4 +1,4 @@
-const CACHE='solitaire-royal-v8';
+const CACHE='solitaire-royal-v9';
 const CORE=['./','./index.html','./sw.js','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install', event => {
