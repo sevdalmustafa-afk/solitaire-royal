@@ -1,0 +1,14 @@
+'use strict';
+const fs = require('fs');
+const index = fs.readFileSync('index.html','utf8');
+const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw = fs.readFileSync('sw.js','utf8');
+const icon = fs.readFileSync('icon.svg','utf8');
+if (!index.includes('application-version" content="1.0.12"')) throw new Error('index version mismatch');
+if (!index.includes('Solitaire Royal Ultimate 1.0.12')) throw new Error('title version mismatch');
+if (manifest.version !== '1.0.12') throw new Error('manifest version mismatch');
+if (!manifest.icons.some(i => i.src === './icon.svg')) throw new Error('manifest icon missing');
+if (!sw.includes("solitaire-royal-v6")) throw new Error('service worker cache version mismatch');
+if (!sw.includes("'./icon.svg'")) throw new Error('icon not precached');
+if (!icon.includes('<svg') || !icon.includes('Solitaire Royal')) throw new Error('icon asset invalid');
+console.log('1.0.12 PWA asset contract passed');
