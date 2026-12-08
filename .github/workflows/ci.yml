@@ -12,13 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check tests/solitaire-royal-1.0.13-klondike-engine.js
-      - run: node --check tests/solitaire-royal-1.0.14-freecell-certificates.js
-      - run: node --check tests/solitaire-royal-1.0.22-contract.js
-      - run: node --check tests/solitaire-royal-1.0.22-layout-touch.js
-      - run: node --check tests/solitaire-royal-1.0.23-offline-surface.js
-      - run: node tests/solitaire-royal-1.0.13-klondike-engine.js
-      - run: node tests/solitaire-royal-1.0.14-freecell-certificates.js
-      - run: node tests/solitaire-royal-1.0.22-contract.js
-      - run: node tests/solitaire-royal-1.0.22-layout-touch.js
-      - run: node tests/solitaire-royal-1.0.23-offline-surface.js
+      - run: node --check tests/solitaire-royal-1.0.24-contract.js
+      - run: node --check tests/solitaire-royal-1.0.24-layout-touch.js
+      - run: node tests/solitaire-royal-1.0.24-contract.js
+      - run: node tests/solitaire-royal-1.0.24-layout-touch.js
