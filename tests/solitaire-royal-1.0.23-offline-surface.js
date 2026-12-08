@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');
+const html=fs.readFileSync('index.html','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('sw.js','utf8');
+if(!html.includes('application-version" content="1.0.23"')) throw new Error('index version mismatch');
+if(manifest.version!=='1.0.23') throw new Error('manifest version mismatch');
+if(!sw.includes("solitaire-royal-v17")) throw new Error('cache version mismatch');
+if(!html.includes('id="royalOffline"')) throw new Error('offline status missing');
+if(!html.includes("navigator.serviceWorker.register('./sw.js')")) throw new Error('service worker registration missing');
+if(!html.includes("addEventListener('online',paint)")||!html.includes("addEventListener('offline',paint)")) throw new Error('online/offline listeners missing');
+if(/adsense|paypal|stripe|in-app purchase|buy now/i.test(html)) throw new Error('commercial marker detected');
+console.log('1.0.23 offline surface: passed');
