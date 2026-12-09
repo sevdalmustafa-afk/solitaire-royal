@@ -61,3 +61,5 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.52-deal-integrity.js
       - run: node tests/solitaire-royal-1.0.52-deal-integrity.js
+      - run: node --check tests/solitaire-royal-1.0.53-runtime.js
+      - run: node tests/solitaire-royal-1.0.53-runtime.js
