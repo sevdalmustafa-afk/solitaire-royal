@@ -45,3 +45,5 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.44-ci-surface.js
       - run: node tests/solitaire-royal-1.0.44-ci-surface.js
+      - run: node --check tests/solitaire-royal-1.0.45-offline-cache.js
+      - run: node tests/solitaire-royal-1.0.45-offline-cache.js
