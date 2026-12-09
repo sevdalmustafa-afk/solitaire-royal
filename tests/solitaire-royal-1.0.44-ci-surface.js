@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert(index.includes('application-version="1.0.44"'));
+assert(index.includes('Solitaire Royal 1.0.44'));
+assert(manifest.includes('"version": "1.0.44"'));
+assert(sw.includes("solitaire-royal-v38"));
+assert(!ci.includes('\\n'));
+assert(ci.includes('tests/solitaire-royal-1.0.44-ci-surface.js'));
+console.log('1.0.44 CI surface checks passed');
