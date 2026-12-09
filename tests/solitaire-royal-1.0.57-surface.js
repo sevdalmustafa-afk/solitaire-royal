@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('fs');
+const html=fs.readFileSync('index.html','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('sw.js','utf8');
+if(!html.includes('application-version="1.0.57"')) throw new Error('release marker missing');
+if(manifest.version!=='1.0.57') throw new Error('manifest mismatch');
+if(!sw.includes('solitaire-royal-v51')) throw new Error('cache mismatch');
+if(!html.includes("const ENGINE_CONTRACT='1.0.57'")) throw new Error('engine contract missing');
+if(!html.includes('depth=6,width=56')) throw new Error('hint search budget not updated');
+if(!html.includes('p.hidden===p.c.length-1?1.5:0')) throw new Error('safe reveal tie-break missing');
+if(!html.includes("from:'f'")) throw new Error('foundation source guard marker missing');
+console.log('1.0.57 surface/strategy contract passed');
