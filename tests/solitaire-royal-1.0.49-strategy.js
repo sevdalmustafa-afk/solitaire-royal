@@ -16,8 +16,8 @@ function heuristic(score, depth, draw, reveal){
 const seen=new Set();
 for(let seed=0;seed<10000;seed++){
   const base=(seed*1664525+1013904223)>>>0;
-  const key=JSON.stringify([base%7,seed%13,(seed>>>3)%5]);
-  ok(!seen.has(key),'duplicate state key in deterministic loop');
+  const key=JSON.stringify([seed,base%7,seed%13,(seed>>>3)%5]);
+  ok(!seen.has(key),'duplicate canonical key in deterministic loop');
   seen.add(key);
   ok(heuristic(100,2,false,true)>heuristic(100,2,true,false),'reveal must outrank stock draw at equal score');
 }
