@@ -26,3 +26,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.35-certificates.js
       - run: node --check tests/solitaire-royal-1.0.36-certificate-uniqueness.js
       - run: node tests/solitaire-royal-1.0.36-certificate-uniqueness.js
+      - run: node --check tests/solitaire-royal-1.0.37-surface.js
+      - run: node tests/solitaire-royal-1.0.37-surface.js
