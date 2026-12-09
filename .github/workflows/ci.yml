@@ -34,5 +34,5 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.39-monte-carlo.js
       - run: node tests/solitaire-royal-1.0.39-monte-carlo.js
-      - run: node --check tests/solitaire-royal-1.0.40-hint-contract.js
-      - run: node tests/solitaire-royal-1.0.40-hint-contract.js
+      - run: node --check tests/solitaire-royal-1.0.41-hint-contract.js
+      - run: node tests/solitaire-royal-1.0.41-hint-contract.js
