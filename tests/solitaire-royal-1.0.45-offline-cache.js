@@ -1,0 +1,16 @@
+'use strict';
+const fs = require('fs');
+const assert = require('assert');
+const sw = fs.readFileSync('sw.js', 'utf8');
+const manifest = fs.readFileSync('manifest.webmanifest', 'utf8');
+const index = fs.readFileSync('index.html', 'utf8');
+assert.match(sw, /const CACHE='solitaire-royal-v39';/);
+assert.match(sw, /const CORE=\['\.\/','\.\/index\.html','\.\/sw\.js','\.\/manifest\.webmanifest','\.\/icon\.svg'\];/);
+assert.match(sw, /self\.addEventListener\('install'/);
+assert.match(sw, /self\.addEventListener\('activate'/);
+assert.match(sw, /self\.addEventListener\('fetch'/);
+assert.match(manifest, /"version": "1\.0\.45"/);
+assert.match(index, /application-version" content="1\.0\.45"/);
+assert.match(index, /Solitaire Royal Ultimate 1\.0\.45/);
+assert.doesNotMatch(sw, /https?:\/\//);
+console.log('1.0.45 offline cache contract passed');
