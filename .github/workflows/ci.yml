@@ -39,3 +39,4 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.42-runtime.js
       - run: node tests/solitaire-royal-1.0.42-runtime.js
+\n      - run: node --check tests/solitaire-royal-1.0.43-release-surface.js\n      - run: node tests/solitaire-royal-1.0.43-release-surface.js\n
