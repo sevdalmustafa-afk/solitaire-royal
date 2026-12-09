@@ -69,3 +69,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.55-klondike-legality.js
       - run: node tests/solitaire-royal-1.0.55-klondike-legality.js
+
+      - run: node --check tests/solitaire-royal-1.0.56-release-layout.js
+      - run: node tests/solitaire-royal-1.0.56-release-layout.js
