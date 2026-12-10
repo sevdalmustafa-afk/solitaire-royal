@@ -100,3 +100,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.66-release-strategy.js
       - run: node --check tests/solitaire-royal-1.0.67-release-ci-repair.js
       - run: node tests/solitaire-royal-1.0.67-release-ci-repair.js
+
+      - run: node --check tests/solitaire-royal-1.0.68-release-ci-repair.js
+      - run: node tests/solitaire-royal-1.0.68-release-ci-repair.js
