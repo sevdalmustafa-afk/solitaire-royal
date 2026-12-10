@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('fs');
+const index=fs.readFileSync('index.html','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+if(!index.includes('application-version="1.0.65"')) throw new Error('index release marker mismatch');
+if(!index.includes('Solitaire Royal 1.0.65')) throw new Error('embedded title mismatch');
+if(!index.includes('deterministic-10k-integrity-v65')) throw new Error('audit marker mismatch');
+if(index.includes("g.f.forEach((p,i)=&gt;{if(p.length)src.push({k:&#x27;f&#x27;")) throw new Error('Foundation source enumeration still present');
+if(!sw.includes("solitaire-royal-v59")) throw new Error('cache mismatch');
+if(!manifest.includes('"version": "1.0.65"')) throw new Error('manifest mismatch');
+console.log('1.0.65 Klondike destination-only contract: PASS');
