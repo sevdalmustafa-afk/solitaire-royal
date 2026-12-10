@@ -15,3 +15,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.79-10k-runtime.js
       - run: node --check tests/solitaire-royal-1.0.80-layout-contract.js
       - run: node tests/solitaire-royal-1.0.80-layout-contract.js
+      - run: node --check tests/solitaire-royal-1.0.81-hint-loop-runtime.js
+      - run: node tests/solitaire-royal-1.0.81-hint-loop-runtime.js
