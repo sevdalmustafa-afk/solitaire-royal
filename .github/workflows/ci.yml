@@ -105,3 +105,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.68-release-ci-repair.js
       - run: node tests/solitaire-royal-1.0.68-release-ci-repair.js
+
+      - run: node --check tests/solitaire-royal-1.0.71-hint-loop-guard.js
+      - run: node tests/solitaire-royal-1.0.71-hint-loop-guard.js
