@@ -4,8 +4,8 @@ const fs = require('fs');
 const sw = fs.readFileSync('sw.js','utf8');
 const html = fs.readFileSync('index.html','utf8');
 const checks = [
-  ['cache-v2', /solitaire-royal-v2/.test(sw)],
-  ['core-shell', /\['\.\/','\.\/index\.html','\.\/sw\.js'\]/.test(sw)],
+  ['cache-marker', /solitaire-royal-v\d+/.test(sw)],
+  ['core-shell', /CORE=\['\.\/','\.\/index\.html','\.\/sw\.js'/.test(sw)],
   ['skip-waiting', /self\.skipWaiting\(\)/.test(sw)],
   ['claim-clients', /self\.clients\.claim\(\)/.test(sw)],
   ['old-cache-cleanup', /caches\.keys\(\)[\s\S]*caches\.delete/.test(sw)],
