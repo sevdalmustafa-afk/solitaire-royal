@@ -90,3 +90,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.63-offline-release.js
       - run: node tests/solitaire-royal-1.0.63-offline-release.js
+
+      - run: node --check tests/solitaire-royal-1.0.64-10k-runtime.js
+      - run: node tests/solitaire-royal-1.0.64-10k-runtime.js
