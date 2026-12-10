@@ -1,4 +1,4 @@
-const CACHE='solitaire-royal-v55';
+const CACHE='solitaire-royal-v56';
 const CORE=['./','./index.html','./sw.js','./manifest.webmanifest','./icon.svg'];
 
 self.addEventListener('install', event => {
@@ -34,4 +34,8 @@ self.addEventListener('fetch', event => {
       });
     })
   );
+});
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
