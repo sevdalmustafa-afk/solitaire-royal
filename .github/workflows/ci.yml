@@ -87,3 +87,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.61-klondike-certificate-audit.js
       - run: node --check tests/solitaire-royal-1.0.62-offline-update.js
       - run: node tests/solitaire-royal-1.0.62-offline-update.js
+
+      - run: node --check tests/solitaire-royal-1.0.63-offline-release.js
+      - run: node tests/solitaire-royal-1.0.63-offline-release.js
