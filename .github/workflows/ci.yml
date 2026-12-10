@@ -19,3 +19,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.74-deal-id-contract.js
       - run: node tests/solitaire-royal-1.0.74-deal-id-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.75-move-key-contract.js
+      - run: node tests/solitaire-royal-1.0.75-move-key-contract.js
