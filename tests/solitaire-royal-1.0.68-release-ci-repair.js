@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('fs');
+const assert=require('assert');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert.match(index,/application-version="1\.0\.68"/);
+assert.match(index,/deterministic-10k-integrity-v68/);
+assert.match(manifest,/"version":\s*"1\.0\.68"/);
+assert.match(sw,/solitaire-royal-v62/);
+assert.match(sw,/request\.mode === 'navigate'[\s\S]*index\.html/);
+assert.match(sw,/event\.data\.type === 'SKIP_WAITING'/);
+assert.ok(ci.includes('tests/solitaire-royal-1.0.68-release-ci-repair.js'));
+console.log('1.0.68 release/CI repair contract passed');
