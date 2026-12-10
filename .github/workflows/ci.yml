@@ -82,3 +82,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.59-engine-invariants.js
       - run: node --check tests/solitaire-royal-1.0.60-offline-shell.js
       - run: node tests/solitaire-royal-1.0.60-offline-shell.js
+
+      - run: node --check tests/solitaire-royal-1.0.61-klondike-certificate-audit.js
+      - run: node tests/solitaire-royal-1.0.61-klondike-certificate-audit.js
