@@ -1,1 +1,17 @@
-\n      - run: node --check tests/solitaire-royal-1.0.79-10k-runtime.js\n      - run: node tests/solitaire-royal-1.0.79-10k-runtime.js\n
+name: solitaire-royal-smoke
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node --check tests/solitaire-royal-1.0.79-10k-runtime.js
+      - run: node tests/solitaire-royal-1.0.79-10k-runtime.js
+      - run: node --check tests/solitaire-royal-1.0.80-layout-contract.js
+      - run: node tests/solitaire-royal-1.0.80-layout-contract.js
