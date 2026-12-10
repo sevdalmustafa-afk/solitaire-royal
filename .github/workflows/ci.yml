@@ -25,3 +25,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.76-normalize-move-contract.js
       - run: node tests/solitaire-royal-1.0.76-normalize-move-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.77-10k-runtime.js
+      - run: node tests/solitaire-royal-1.0.77-10k-runtime.js
