@@ -1,0 +1,14 @@
+const fs=require('fs');
+const assert=require('assert');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('sw.js','utf8');
+assert(index.includes('1.0.62'),'index release marker missing');
+assert(index.includes('deterministic-10k-integrity-v62'),'audit marker missing');
+assert.strictEqual(manifest.version,'1.0.62');
+assert(sw.includes("solitaire-royal-v56"),'cache v56 missing');
+assert(sw.includes("event.data.type === 'SKIP_WAITING'"),'update handshake missing');
+assert(sw.includes('self.skipWaiting()'),'skipWaiting missing');
+assert(sw.includes("request.mode === 'navigate'"),'navigation fallback missing');
+assert(index.includes('serviceWorker.register'), 'service worker registration missing');
+console.log('1.0.62 offline update handshake contract passed');
