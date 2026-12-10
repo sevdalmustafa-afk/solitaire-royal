@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('fs');
+const html=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+if(!html.includes('application-version="1.0.78"')) throw new Error('application version mismatch');
+if(!html.includes('deterministic-10k-integrity-v78')) throw new Error('audit marker mismatch');
+if(!html.includes('const ENGINE_CONTRACT=\'1.0.78\'')) throw new Error('engine contract mismatch');
+if(!manifest.includes('"version": "1.0.78"')) throw new Error('manifest version mismatch');
+const versions=(html.match(/1\.0\.\d+/g)||[]);
+if(versions.some(v=>v==='1.0.76'||v==='1.0.77')) throw new Error('stale release version remains in index.html');
+if((html.match(/deterministic-10k-integrity-v\d+/g)||[]).length!==1) throw new Error('duplicate audit markers');
+console.log('1.0.78 release surface synchronization passed');
