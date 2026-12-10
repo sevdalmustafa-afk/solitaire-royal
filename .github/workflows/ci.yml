@@ -16,3 +16,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.73-ci-syntax.js
       - run: node --check tests/solitaire-royal-1.0.72-deterministic-contract.js
       - run: node tests/solitaire-royal-1.0.72-deterministic-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.74-deal-id-contract.js
+      - run: node tests/solitaire-royal-1.0.74-deal-id-contract.js
