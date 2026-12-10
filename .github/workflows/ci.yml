@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check tests/solitaire-royal-1.0.31-10k-regression.js
+      - run: node --check tests/solitaire-royal-1.0.69-20k-runtime.js\n      - run: node tests/solitaire-royal-1.0.69-20k-runtime.js\n\n      - run: node --check tests/solitaire-royal-1.0.31-10k-regression.js
       - run: node tests/solitaire-royal-1.0.31-10k-regression.js
       - run: node --check tests/solitaire-royal-1.0.30-integrity.js
       - run: node tests/solitaire-royal-1.0.30-integrity.js
