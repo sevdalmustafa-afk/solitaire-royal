@@ -4,11 +4,11 @@ const vm = require('vm');
 const assert = require('assert');
 
 const index = fs.readFileSync('index.html','utf8');
-const srcdoc = (index.match(/<iframe[^>]+id="klondike"[^>]+srcdoc="([\\s\\S]*?)"><\\/iframe>/) || [])[1];
+const srcdoc = (index.match(/<iframe[^>]+id="klondike"[^>]+srcdoc="([\s\S]*?)"><\/iframe>/) || [])[1];
 assert.ok(srcdoc, 'Klondike srcdoc missing');
 const html = srcdoc.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"')
   .replace(/&#x27;/g,"'").replace(/&amp;/g,'&');
-const script = (html.match(/<script>\(function\(root\)\{[\\s\\S]*?root\.Royal=[\\s\\S]*?<\\/script>/) || [])[0];
+const script = (html.match(/<script>\(function\(root\)\{[\s\S]*?root\.Royal=[\s\S]*?<\/script>/) || [])[0];
 assert.ok(script, 'Klondike engine script missing');
 const body = script.slice(script.indexOf('>')+1, script.lastIndexOf('</script>'));
 const sandbox = {module:{exports:{}}, globalThis:{}};
@@ -38,4 +38,4 @@ for (let seed = 0; seed < 10000; seed++) {
 }
 assert.strictEqual(deals, 10000);
 assert.strictEqual(hinted, 1000);
-console.log(JSON.stringify({version:'1.0.31', deals, validSuccessors, hinted, legalHintMoves, engine:'embedded-klondike'}));
+console.log(JSON.stringify({version:'1.0.67', deals, validSuccessors, hinted, legalHintMoves, engine:'embedded-klondike'}));
