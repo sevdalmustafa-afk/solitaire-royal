@@ -28,3 +28,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.77-10k-runtime.js
       - run: node tests/solitaire-royal-1.0.77-10k-runtime.js
+
+      - run: node --check tests/solitaire-royal-1.0.78-release-surface.js
+      - run: node tests/solitaire-royal-1.0.78-release-surface.js
