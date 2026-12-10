@@ -77,3 +77,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.57-surface.js
       - run: node --check tests/solitaire-royal-1.0.58-runtime-smoke.js
       - run: node tests/solitaire-royal-1.0.58-runtime-smoke.js
+
+      - run: node --check tests/solitaire-royal-1.0.59-engine-invariants.js
+      - run: node tests/solitaire-royal-1.0.59-engine-invariants.js
