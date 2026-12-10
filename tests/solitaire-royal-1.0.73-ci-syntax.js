@@ -1,0 +1,12 @@
+'use strict';
+const fs = require('fs');
+const assert = require('assert');
+const ci = fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert(!ci.includes('\\n'), 'workflow must not contain literal backslash-n escapes');
+assert.match(ci, /- run: node --check tests\/solitaire-royal-1\.0\.72-deterministic-contract\.js/);
+assert.match(ci, /- run: node tests\/solitaire-royal-1\.0\.72-deterministic-contract\.js/);
+assert.match(ci, /- run: node --check tests\/solitaire-royal-1\.0\.73-ci-syntax\.js/);
+assert.match(fs.readFileSync('index.html','utf8'), /application-version" content="1\.0\.73/);
+assert.match(fs.readFileSync('manifest.webmanifest','utf8'), /"version": "1\.0\.73"/);
+assert.match(fs.readFileSync('sw.js','utf8'), /solitaire-royal-v67/);
+console.log('PASS 1.0.73 CI syntax and release synchronization contract');
