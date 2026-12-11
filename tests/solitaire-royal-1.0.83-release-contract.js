@@ -1,0 +1,11 @@
+const fs=require('fs');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+for(const needle of ['application-version" content="1.0.83"','deterministic-10k-integrity-v83','Solitaire Royal Ultimate 1.0.83']) if(!index.includes(needle)) throw new Error('missing '+needle);
+if(!manifest.includes('"version": "1.0.83"')) throw new Error('manifest mismatch');
+if(!sw.includes('solitaire-royal-v76')) throw new Error('cache mismatch');
+if(!ci.includes('solitaire-royal-1.0.83-release-contract.js')) throw new Error('CI missing 1.0.83 contract');
+if(index.includes('1.0.80')||index.includes('1.0.81')||index.includes('1.0.82')) throw new Error('stale release marker in index');
+console.log('1.0.83 release contract passed');
