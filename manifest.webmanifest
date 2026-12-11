@@ -6,6 +6,6 @@
   "background_color": "#081c16",
   "theme_color": "#081c16",
   "lang": "de",
-  "version": "1.0.92",
+  "version": "1.0.93",
   "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }
