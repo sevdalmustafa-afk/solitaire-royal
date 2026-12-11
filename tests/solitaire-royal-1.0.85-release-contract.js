@@ -1,0 +1,13 @@
+const fs=require('fs');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=fs.readFileSync('manifest.webmanifest','utf8');
+const sw=fs.readFileSync('sw.js','utf8');
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+if(!index.includes('application-version" content="1.0.85"')) throw new Error('index release mismatch');
+if(!index.includes('deterministic-10k-integrity-v85')) throw new Error('index audit mismatch');
+if(!manifest.includes('"version": "1.0.85"')) throw new Error('manifest release mismatch');
+if(!sw.includes("const CACHE='solitaire-royal-v78'")) throw new Error('service worker cache mismatch');
+for(const p of ['tests/solitaire-royal-1.0.79-10k-runtime.js','tests/solitaire-royal-1.0.80-layout-contract.js','tests/solitaire-royal-1.0.81-hint-loop-runtime.js','tests/solitaire-royal-1.0.82-release-contract.js','tests/solitaire-royal-1.0.83-release-contract.js','tests/solitaire-royal-1.0.84-search-invariant.js']) if(!ci.includes(p)) throw new Error('missing CI test '+p);
+if(!ci.includes('node tests/solitaire-royal-1.0.84-search-invariant.js')) throw new Error('search invariant not executed');
+if(!/netlify/i.test(index)===false) throw new Error('unexpected netlify dependency');
+console.log('1.0.85 release contract passed');
