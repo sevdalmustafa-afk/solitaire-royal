@@ -35,3 +35,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.95-search-stability.js
       - run: node tests/solitaire-royal-1.0.95-search-stability.js
+
+      - run: node --check tests/solitaire-royal-1.0.96-deterministic-deal-audit.js
+      - run: node tests/solitaire-royal-1.0.96-deterministic-deal-audit.js
