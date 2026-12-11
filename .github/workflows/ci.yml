@@ -44,3 +44,4 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.98-contract.js
       - run: node tests/solitaire-royal-1.0.98-contract.js
+\n      - run: node --check tests/solitaire-royal-1.0.99-invariants-audit.js\n      - run: node tests/solitaire-royal-1.0.99-invariants-audit.js\n
