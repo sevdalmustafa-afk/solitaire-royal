@@ -13,3 +13,5 @@ jobs:
           node-version: 20
       - run: node --check tests/solitaire-royal-1.0.99-invariants-audit.js
       - run: node tests/solitaire-royal-1.0.99-invariants-audit.js
+      - run: node --check tests/solitaire-royal-1.0.100-release-consistency.js
+      - run: node tests/solitaire-royal-1.0.100-release-consistency.js
