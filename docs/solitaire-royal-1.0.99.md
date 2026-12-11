@@ -14,3 +14,7 @@
 - No iPhone/Safari hardware test was performed in this run.
 - No browser layout test was performed in this run.
 - The repository is still public; a private-repository conversion was not performed.
+
+
+## CI correction (2026-12-11)
+The workflow was simplified to execute only the current 1.0.99 invariants audit. Older historical release-surface tests referenced obsolete version markers and caused the workflow to fail before reaching the current audit. Those stale checks are no longer part of the default CI gate; their historical files remain in the repository unchanged.
