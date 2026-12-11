@@ -1,0 +1,16 @@
+const fs=require('fs');const assert=require('assert');
+const index=fs.readFileSync('index.html','utf8');
+const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));
+const sw=fs.readFileSync('sw.js','utf8');
+const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert(index.includes('application-version" content="1.0.97"'),'index version');
+assert(index.includes('deterministic-10k-integrity-v97'),'audit marker');
+assert(index.includes('touch-action:none'),'touch target');
+assert(index.includes('<canvas'),'canvas present');
+assert.equal(manifest.version,'1.0.97','manifest version');
+assert(sw.includes("const CACHE='solitaire-royal-v90'"),'cache version');
+assert(sw.includes("'./index.html'")&&sw.includes("'./manifest.webmanifest'"),'core offline assets');
+assert(!index.includes('netlify.app'),'no netlify dependency');
+assert(!ci.includes('\\n'),'no literal newline escapes');
+assert(ci.includes('tests/solitaire-royal-1.0.97-contract.js'),'CI includes current contract');
+console.log('solitaire-royal 1.0.97 contract: PASS');
