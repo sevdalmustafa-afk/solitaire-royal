@@ -1,0 +1,3 @@
+const fs=require('fs');const assert=require('assert');
+const html=fs.readFileSync('index.html','utf8');const manifest=JSON.parse(fs.readFileSync('manifest.webmanifest','utf8'));const sw=fs.readFileSync('sw.js','utf8');const ci=fs.readFileSync('.github/workflows/ci.yml','utf8');
+assert(html.includes('application-version="1.0.88"'));assert(html.includes('Solitaire Royal Ultimate 1.0.88'));assert(html.includes('deterministic-10k-integrity-v88'));assert(manifest.version==='1.0.88');assert(sw.includes('solitaire-royal-v81'));assert(!/netlify\\.app|netlify\\.com/i.test(html));assert(ci.includes('1.0.88-10k-coverage.js'));console.log('solitaire-royal 1.0.88 release contract: PASS');
