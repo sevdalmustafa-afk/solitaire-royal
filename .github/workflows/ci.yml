@@ -15,10 +15,9 @@ jobs:
       - run: node tests/solitaire-royal-1.0.88-10k-coverage.js
       - run: node --check tests/solitaire-royal-1.0.88-release-contract.js
       - run: node tests/solitaire-royal-1.0.88-release-contract.js
-
       - run: node --check tests/solitaire-royal-1.0.88-engine-regression.js
       - run: node tests/solitaire-royal-1.0.88-engine-regression.js
-\n      - run: node --check tests/solitaire-royal-1.0.89-determinism-foundation.js
-      - run: node tests/solitaire-royal-1.0.89-determinism-foundation.js
       - run: node --check tests/solitaire-royal-1.0.89-determinism-foundation.js
       - run: node tests/solitaire-royal-1.0.89-determinism-foundation.js
+      - run: node --check tests/solitaire-royal-1.0.90-release-contract.js
+      - run: node tests/solitaire-royal-1.0.90-release-contract.js
