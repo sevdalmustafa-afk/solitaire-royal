@@ -21,3 +21,6 @@ jobs:
       - run: node tests/solitaire-royal-1.0.89-determinism-foundation.js
       - run: node --check tests/solitaire-royal-1.0.90-release-contract.js
       - run: node tests/solitaire-royal-1.0.90-release-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.91-dealid-contract.js
+      - run: node tests/solitaire-royal-1.0.91-dealid-contract.js
