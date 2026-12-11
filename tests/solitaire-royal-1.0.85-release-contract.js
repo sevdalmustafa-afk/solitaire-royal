@@ -9,5 +9,5 @@ if(!manifest.includes('"version": "1.0.85"')) throw new Error('manifest release 
 if(!sw.includes("const CACHE='solitaire-royal-v78'")) throw new Error('service worker cache mismatch');
 for(const p of ['tests/solitaire-royal-1.0.79-10k-runtime.js','tests/solitaire-royal-1.0.80-layout-contract.js','tests/solitaire-royal-1.0.81-hint-loop-runtime.js','tests/solitaire-royal-1.0.82-release-contract.js','tests/solitaire-royal-1.0.83-release-contract.js','tests/solitaire-royal-1.0.84-search-invariant.js']) if(!ci.includes(p)) throw new Error('missing CI test '+p);
 if(!ci.includes('node tests/solitaire-royal-1.0.84-search-invariant.js')) throw new Error('search invariant not executed');
-if(!/netlify/i.test(index)===false) throw new Error('unexpected netlify dependency');
+if(/netlify/i.test(index)) throw new Error('unexpected netlify dependency');
 console.log('1.0.85 release contract passed');
