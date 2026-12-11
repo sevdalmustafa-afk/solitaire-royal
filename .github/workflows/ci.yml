@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check tests/solitaire-royal-1.0.77-10k-runtime.js
+      - run: node --check tests/solitaire-royal-1.0.79-10k-runtime.js
       - run: node tests/solitaire-royal-1.0.79-10k-runtime.js
       - run: node --check tests/solitaire-royal-1.0.80-layout-contract.js
       - run: node tests/solitaire-royal-1.0.80-layout-contract.js
@@ -19,3 +19,5 @@ jobs:
       - run: node tests/solitaire-royal-1.0.81-hint-loop-runtime.js
       - run: node --check tests/solitaire-royal-1.0.82-release-contract.js
       - run: node tests/solitaire-royal-1.0.82-release-contract.js
+      - run: node --check tests/solitaire-royal-1.0.83-release-contract.js
+      - run: node tests/solitaire-royal-1.0.83-release-contract.js
