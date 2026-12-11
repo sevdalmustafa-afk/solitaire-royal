@@ -11,11 +11,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: node --check tests/solitaire-royal-1.0.87-10k-runtime.js
-      - run: node tests/solitaire-royal-1.0.87-10k-runtime.js
-      - run: node --check tests/solitaire-royal-1.0.87-layout-offline-contract.js
-      - run: node tests/solitaire-royal-1.0.87-layout-offline-contract.js
-
       - run: node --check tests/solitaire-royal-1.0.88-10k-coverage.js
       - run: node tests/solitaire-royal-1.0.88-10k-coverage.js
       - run: node --check tests/solitaire-royal-1.0.88-release-contract.js
