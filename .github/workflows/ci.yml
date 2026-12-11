@@ -27,3 +27,6 @@ jobs:
 
       - run: node --check tests/solitaire-royal-1.0.85-release-contract.js
       - run: node tests/solitaire-royal-1.0.85-release-contract.js
+
+      - run: node --check tests/solitaire-royal-1.0.86-release-contract.js
+      - run: node tests/solitaire-royal-1.0.86-release-contract.js
